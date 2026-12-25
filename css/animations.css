@@ -1,0 +1,261 @@
+/* ==========================================================================
+   MOTION DESIGN SYSTEM & KEYFRAMES (css/animations.css)
+   ========================================================================== */
+
+/* Scroll-Reveal Utility */
+.reveal {
+  opacity: 0;
+  transform: translateY(22px);
+  transition: opacity 0.72s var(--ease-smooth), transform 0.72s var(--ease-smooth);
+}
+
+.reveal.is-visible {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+.reveal-delay-1 {
+  transition-delay: 0.06s;
+}
+
+.reveal-delay-2 {
+  transition-delay: 0.14s;
+}
+
+.reveal-delay-3 {
+  transition-delay: 0.22s;
+}
+
+.reveal-delay-4 {
+  transition-delay: 0.3s;
+}
+
+/* Page Entrance */
+.page-enter {
+  animation: fadeSlideUp 0.52s var(--ease-smooth);
+}
+
+/* Keyframes */
+@keyframes fadeSlideUp {
+  from {
+    opacity: 0;
+    transform: translateY(18px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes gentleFloat {
+  0%,
+  100% {
+    transform: translateY(0);
+  }
+  50% {
+    transform: translateY(-8px);
+  }
+}
+
+@keyframes blinkCursor {
+  0%,
+  50% {
+    opacity: 1;
+  }
+  51%,
+  100% {
+    opacity: 0;
+  }
+}
+
+@keyframes eqBar {
+  0% {
+    height: 4px;
+  }
+  100% {
+    height: 14px;
+  }
+}
+
+@keyframes countdownPop {
+  0% {
+    opacity: 0;
+    transform: scale(0.52);
+    filter: blur(6px);
+  }
+  28% {
+    opacity: 1;
+    transform: scale(1.06);
+    filter: blur(0);
+  }
+  74% {
+    opacity: 1;
+    transform: scale(1);
+  }
+  100% {
+    opacity: 0;
+    transform: scale(1.16);
+  }
+}
+
+.countdown-pop {
+  animation: countdownPop 0.92s var(--ease-smooth) forwards;
+}
+
+@keyframes balloonRise {
+  0% {
+    transform: translateY(0) translateX(0) rotate(-3deg);
+    opacity: 0;
+  }
+  12% {
+    opacity: 0.95;
+  }
+  50% {
+    transform: translateY(-56vh) translateX(var(--sway, 18px)) rotate(4deg);
+  }
+  100% {
+    transform: translateY(-122vh) translateX(calc(var(--sway, 18px) * -0.7)) rotate(-4deg);
+    opacity: 0;
+  }
+}
+
+@keyframes confettiFall {
+  0% {
+    transform: translateY(0) translateX(0) rotate(0deg);
+    opacity: 0;
+  }
+  10% {
+    opacity: 1;
+  }
+  100% {
+    transform: translateY(108vh) translateX(var(--drift, 35px)) rotate(540deg);
+    opacity: 0.12;
+  }
+}
+
+@keyframes gentleDrift {
+  0% {
+    transform: translateY(0) translateX(0) scale(0.7);
+    opacity: 0;
+  }
+  20% {
+    opacity: 0.95;
+  }
+  80% {
+    opacity: 0.85;
+  }
+  100% {
+    transform: translateY(var(--travel-y, -220px)) translateX(var(--travel-x, 40px)) scale(1.15);
+    opacity: 0;
+  }
+}
+
+@keyframes fairyTwinkle {
+  0% {
+    opacity: 0.42;
+    transform: scale(0.86);
+  }
+  100% {
+    opacity: 1;
+    transform: scale(1.18);
+  }
+}
+
+@keyframes flameFlicker {
+  0% {
+    transform: scale(0.95, 1.02) rotate(-2deg);
+    opacity: 0.92;
+  }
+  50% {
+    transform: scale(1.06, 0.96) rotate(2deg);
+    opacity: 1;
+  }
+  100% {
+    transform: scale(0.98, 1.08) rotate(-1deg);
+    opacity: 0.95;
+  }
+}
+
+@keyframes smokeRise {
+  0% {
+    opacity: 0;
+    transform: translateY(4px) scale(0.8);
+  }
+  25% {
+    opacity: 0.72;
+  }
+  100% {
+    opacity: 0;
+    transform: translateY(-22px) scale(1.25);
+  }
+}
+
+@keyframes knifeCut {
+  0% {
+    opacity: 0;
+    transform: translate(44px, -36px) rotate(14deg);
+  }
+  25% {
+    opacity: 1;
+    transform: translate(6px, -6px) rotate(4deg);
+  }
+  65% {
+    opacity: 1;
+    transform: translate(-10px, 56px) rotate(-2deg);
+  }
+  100% {
+    opacity: 0;
+    transform: translate(18px, 64px) rotate(8deg);
+  }
+}
+
+.hero-portrait-card {
+  animation: gentleFloat 6.8s ease-in-out infinite;
+}
+
+/* ==========================================================================
+   RESPECT USER REDUCED-MOTION PREFERENCES
+   ========================================================================== */
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+
+  .reveal {
+    opacity: 1 !important;
+    transform: none !important;
+  }
+}
+
+
+@media (prefers-reduced-motion: reduce) {
+  .countdown-pop,
+  .cake-candle-flame,
+  .cake-scene.is-cut .cake-knife-group,
+  .cake-scene.is-cut .cake-smoke-wisp,
+  .confetti-item,
+  .balloon-item,
+  .float-sparkle,
+  .fairy-bulb {
+    animation: none !important;
+  }
+
+  .cake-slice-group,
+  .cake-knife-group,
+  .cake-candle-flame {
+    transition: none !important;
+  }
+
+  .cake-scene.is-cut .cake-knife-group {
+    opacity: 1;
+    transform: translate(6px, -6px) rotate(4deg);
+  }
+}

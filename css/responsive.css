@@ -1,0 +1,725 @@
+/* ==========================================================================
+   RESPONSIVE DESIGN: MOBILE-FIRST & FULL HD 1920x1080 POLISH
+   Tested across 360px, 390px, 430px, 768px, 1024px, 1366px, and 1920px
+   ========================================================================== */
+
+/* Full HD (1920x1080) & Large Displays */
+@media (min-width: 1560px) {
+  :root {
+    --container-max: 1280px;
+    --container-narrow: 900px;
+  }
+
+  .hero-section {
+    padding: 76px 0 88px;
+  }
+
+  .hero-grid {
+    gap: 72px;
+  }
+
+  .hero-portrait-card {
+    max-width: 470px;
+  }
+}
+
+/* Tablets & Compact Laptops (<= 1024px) */
+@media (max-width: 1024px) {
+  .hero-grid {
+    grid-template-columns: 1fr;
+    gap: 40px;
+    text-align: center;
+  }
+
+  .hero-greeting {
+    margin-left: auto;
+    margin-right: auto;
+  }
+
+  .hero-actions {
+    justify-content: center;
+  }
+
+  .journey-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .memory-card.layout-feature {
+    grid-template-columns: 1fr;
+  }
+
+  .reasons-top-banner,
+  .reasons-workspace {
+    grid-template-columns: 1fr;
+  }
+
+  .reason-detail-panel {
+    position: static;
+    min-height: 280px;
+  }
+
+  .lightbox-body {
+    grid-template-columns: 1fr;
+  }
+}
+
+/* Mobile Devices (Primary Viewing Experience: 360px – 767px) */
+@media (max-width: 767px) {
+  :root {
+    --header-height: 66px;
+  }
+
+  .header-inner,
+  .container,
+  .container-narrow {
+    padding: 0 18px;
+  }
+
+  .desktop-nav {
+    display: none;
+  }
+
+  .mobile-menu-btn {
+    display: inline-flex;
+  }
+
+  .page-shell {
+    padding-bottom: 120px;
+  }
+
+  .page-intro {
+    padding: 40px 0 28px;
+  }
+
+  .page-intro-lead {
+    font-size: 1rem;
+  }
+
+  /* Home Mobile */
+  .hero-section {
+    padding: 28px 0 44px;
+  }
+
+  .hero-portrait-card {
+    max-width: 340px;
+    padding: 12px 12px 20px;
+  }
+
+  .hero-portrait-card::before {
+    inset: -8px 10px 10px -8px;
+  }
+
+  .hero-actions {
+    flex-direction: column;
+    width: 100%;
+  }
+
+  .hero-actions .btn {
+    width: 100%;
+  }
+
+  .story-card {
+    padding: 30px 22px;
+  }
+
+  .journey-grid {
+    grid-template-columns: 1fr;
+    gap: 16px;
+  }
+
+  /* Memories Mobile */
+  .memory-filters {
+    gap: 8px;
+    margin-bottom: 30px;
+  }
+
+  .filter-pill {
+    padding: 7px 14px;
+    font-size: 0.85rem;
+  }
+
+  .memories-grid {
+    grid-template-columns: 1fr;
+    gap: 20px;
+  }
+
+  .memory-card,
+  .memory-card.layout-feature {
+    grid-column: span 1;
+  }
+
+  .memory-card-body {
+    padding: 18px 18px 20px;
+  }
+
+  .lightbox {
+    padding: 12px;
+  }
+
+  .lightbox-dialog {
+    padding: 20px 16px;
+  }
+
+  .lightbox-title {
+    font-size: 1.55rem;
+  }
+
+  /* Reasons Mobile */
+  .reasons-top-banner {
+    padding: 18px;
+    gap: 20px;
+  }
+
+  .reasons-cards-grid {
+    grid-template-columns: 1fr;
+    gap: 11px;
+  }
+
+  .reason-topic-card {
+    padding: 14px 16px;
+  }
+
+  .reason-detail-panel {
+    padding: 24px 20px;
+  }
+
+  /* Wishes Mobile */
+  .letter-sheet {
+    padding: 28px 20px 32px;
+  }
+
+  .letter-top-row {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+
+  .letter-controls {
+    width: 100%;
+    justify-content: flex-start;
+  }
+
+  .letter-body {
+    font-size: 1.12rem;
+    line-height: 1.82;
+  }
+
+  .letter-sheet.is-handwritten .letter-body {
+    font-size: 1.32rem;
+    line-height: 1.62;
+  }
+
+  .letter-signature-block {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+
+  /* Surprise Mobile */
+  .surprise-panel {
+    padding: 30px 20px;
+  }
+
+  .surprise-intro-photo {
+    width: 138px;
+    height: 138px;
+  }
+
+  .cake-actions .btn {
+    width: 100%;
+  }
+
+  /* Floating Music Pill on Mobile */
+  .music-player {
+    left: 14px;
+    right: 14px;
+    bottom: 14px;
+    justify-content: space-between;
+    padding: 8px 12px;
+  }
+
+  .music-status-text {
+    max-width: 128px;
+  }
+
+  .music-volume-slider {
+    width: 58px;
+  }
+
+  .back-to-top {
+    right: 14px;
+    bottom: 78px;
+    width: 40px;
+    height: 40px;
+  }
+}
+
+/* Narrow Smartphones (360px – 375px) */
+@media (max-width: 375px) {
+  .hero-title {
+    font-size: 2.3rem;
+  }
+
+  .music-volume-slider {
+    display: none;
+  }
+}
+
+
+/* =========================================================
+   HOME HERO — PREMIUM BLACK & GOLD REFINEMENT
+   ========================================================= */
+
+body[data-page="home"] .hero-section {
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+  background:
+    radial-gradient(
+      ellipse at 78% 42%,
+      rgba(214, 179, 106, 0.075),
+      transparent 42%
+    ),
+    radial-gradient(
+      ellipse at 12% 12%,
+      rgba(214, 179, 106, 0.045),
+      transparent 38%
+    ),
+    var(--bg-primary);
+}
+
+body[data-page="home"] .hero-section::before {
+  content: "";
+  position: absolute;
+  width: 420px;
+  height: 420px;
+  border-radius: 50%;
+  border: 1px solid rgba(214, 179, 106, 0.08);
+  top: 8%;
+  right: -180px;
+  pointer-events: none;
+  z-index: -1;
+}
+
+body[data-page="home"] .hero-title {
+  letter-spacing: -0.045em;
+  text-wrap: balance;
+}
+
+body[data-page="home"] .hero-title em {
+  text-shadow: 0 0 32px rgba(214, 179, 106, 0.16);
+}
+
+body[data-page="home"] .hero-date-pill {
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+}
+
+body[data-page="home"] .hero-portrait-card {
+  transition:
+    transform 0.55s cubic-bezier(0.22, 1, 0.36, 1),
+    border-color 0.4s ease,
+    box-shadow 0.4s ease;
+}
+
+body[data-page="home"] .hero-portrait-card:hover {
+  transform: translateY(-7px);
+  border-color: rgba(214, 179, 106, 0.42);
+  box-shadow:
+    0 30px 80px rgba(0, 0, 0, 0.55),
+    0 0 35px rgba(214, 179, 106, 0.07);
+}
+
+body[data-page="home"] .hero-photo-frame {
+  overflow: hidden;
+}
+
+body[data-page="home"] .hero-photo-frame img {
+  transition: transform 0.8s ease;
+}
+
+body[data-page="home"] .hero-portrait-card:hover .hero-photo-frame img {
+  transform: scale(1.035);
+}
+
+body[data-page="home"] .hero-actions .btn {
+  transition:
+    transform 0.3s ease,
+    box-shadow 0.3s ease,
+    background 0.3s ease;
+}
+
+body[data-page="home"] .hero-actions .btn:hover {
+  transform: translateY(-3px);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  body[data-page="home"] .hero-portrait-card,
+  body[data-page="home"] .hero-photo-frame img,
+  body[data-page="home"] .hero-actions .btn {
+    transition: none;
+  }
+
+  body[data-page="home"] .hero-portrait-card:hover,
+  body[data-page="home"] .hero-actions .btn:hover {
+    transform: none;
+  }
+}
+
+
+
+/* =========================================================
+   HOME — PREMIUM FRIENDSHIP INTRODUCTION
+   ========================================================= */
+
+body[data-page="home"] .home-story-section {
+  position: relative;
+  padding: 65px 0 75px;
+  background:
+    radial-gradient(
+      ellipse at 50% 50%,
+      rgba(214, 179, 106, 0.055),
+      transparent 68%
+    );
+}
+
+body[data-page="home"] .story-card {
+  position: relative;
+  overflow: hidden;
+  padding: clamp(35px, 6vw, 65px);
+  background: linear-gradient(
+    145deg,
+    rgba(28, 27, 27, 0.96),
+    rgba(17, 17, 19, 0.98)
+  );
+  border: 1px solid rgba(214, 179, 106, 0.22);
+  border-radius: 22px;
+  box-shadow:
+    0 20px 65px rgba(0, 0, 0, 0.35),
+    inset 0 1px 0 rgba(255, 255, 255, 0.025);
+}
+
+body[data-page="home"] .story-card::before {
+  content: "";
+  position: absolute;
+  width: 230px;
+  height: 230px;
+  top: -145px;
+  right: -90px;
+  border-radius: 50%;
+  background: rgba(214, 179, 106, 0.08);
+  filter: blur(55px);
+  pointer-events: none;
+}
+
+body[data-page="home"] .story-card .eyebrow {
+  color: #D6B36A;
+  letter-spacing: 0.22em;
+  font-size: 0.76rem;
+  font-weight: 700;
+}
+
+body[data-page="home"] .story-card h2 {
+  position: relative;
+  color: #F3EBDD;
+  font-family: var(--font-display);
+  font-size: clamp(2rem, 4vw, 3rem);
+  font-weight: 500;
+  line-height: 1.2;
+  margin: 18px auto 25px;
+  max-width: 720px;
+}
+
+body[data-page="home"] .story-card p {
+  position: relative;
+  color: #C4BDB1;
+  font-size: 1.04rem;
+  line-height: 1.95;
+  max-width: 690px;
+}
+
+/* =========================================================
+   HOME — FOUR CHAPTER PREVIEW CARDS
+   ========================================================= */
+
+body[data-page="home"] .journey-section {
+  padding: 55px 0 70px;
+}
+
+body[data-page="home"] .journey-section .section-heading {
+  margin-bottom: 45px;
+}
+
+body[data-page="home"] .journey-section .section-heading .eyebrow {
+  color: #D6B36A;
+}
+
+body[data-page="home"] .journey-section .section-heading h2 {
+  color: #F3EBDD;
+  font-family: var(--font-display);
+  font-weight: 500;
+  font-size: clamp(2rem, 4vw, 2.8rem);
+}
+
+body[data-page="home"] .journey-section .section-heading p {
+  color: #BDB5A9;
+  line-height: 1.8;
+}
+
+body[data-page="home"] .journey-card {
+  position: relative;
+  overflow: hidden;
+  background: linear-gradient(
+    155deg,
+    #1B1A1B,
+    #111113
+  );
+  border: 1px solid rgba(214, 179, 106, 0.16);
+  box-shadow: 0 12px 32px rgba(0, 0, 0, 0.25);
+  transition:
+    transform 0.4s ease,
+    border-color 0.4s ease,
+    box-shadow 0.4s ease;
+}
+
+body[data-page="home"] .journey-card:hover {
+  transform: translateY(-7px);
+  border-color: rgba(214, 179, 106, 0.48);
+  box-shadow:
+    0 22px 45px rgba(0, 0, 0, 0.38),
+    0 0 24px rgba(214, 179, 106, 0.055);
+}
+
+body[data-page="home"] .journey-card h3 {
+  color: #F0E7D8;
+}
+
+body[data-page="home"] .journey-card p {
+  color: #BDB5AA;
+  line-height: 1.75;
+}
+
+body[data-page="home"] .journey-card-num {
+  color: #D6B36A;
+}
+
+body[data-page="home"] .journey-card-icon {
+  color: #E2C486;
+  border: 1px solid rgba(214, 179, 106, 0.20);
+  background: rgba(214, 179, 106, 0.09);
+}
+
+body[data-page="home"] .journey-card-cta {
+  color: #D6B36A;
+}
+
+/* Mobile refinements */
+@media (max-width: 767px) {
+  body[data-page="home"] .home-story-section {
+    padding: 35px 0 48px;
+  }
+
+  body[data-page="home"] .story-card {
+    padding: 35px 23px;
+  }
+
+  body[data-page="home"] .story-card p {
+    font-size: 0.98rem;
+    line-height: 1.85;
+  }
+
+  body[data-page="home"] .journey-section {
+    padding: 35px 0 50px;
+  }
+
+  body[data-page="home"] .journey-section .section-heading {
+    margin-bottom: 28px;
+  }
+}
+
+
+
+/* =========================================================
+   HOME PAGE — FINAL PREMIUM FINISH
+   ========================================================= */
+
+/* Section separators */
+body[data-page="home"] .journey-section {
+  position: relative;
+}
+
+body[data-page="home"] .journey-section::before {
+  content: "";
+  display: block;
+  width: 65px;
+  height: 1px;
+  margin: 0 auto 38px;
+  background: linear-gradient(
+    90deg,
+    transparent,
+    #D6B36A,
+    transparent
+  );
+}
+
+/* Chapter card polish */
+body[data-page="home"] .journey-card {
+  border-radius: 18px;
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+}
+
+body[data-page="home"] .journey-card::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  border-radius: inherit;
+  background: linear-gradient(
+    135deg,
+    rgba(214, 179, 106, 0.055),
+    transparent 45%
+  );
+  opacity: 0;
+  transition: opacity 0.4s ease;
+}
+
+body[data-page="home"] .journey-card:hover::after {
+  opacity: 1;
+}
+
+/* Footer */
+body[data-page="home"] footer {
+  background: #09090B;
+  border-top: 1px solid rgba(214, 179, 106, 0.18);
+}
+
+body[data-page="home"] footer a {
+  transition: color 0.25s ease;
+}
+
+body[data-page="home"] footer a:hover {
+  color: #D6B36A;
+}
+
+/* Smooth selection */
+body[data-page="home"] ::selection {
+  background: rgba(214, 179, 106, 0.32);
+  color: #FFF9EC;
+}
+
+/* Mobile adjustments */
+@media (max-width: 767px) {
+  body[data-page="home"] .journey-card {
+    border-radius: 15px;
+  }
+
+  body[data-page="home"] .journey-section::before {
+    margin-bottom: 25px;
+  }
+}
+
+
+
+/* =========================================================
+   MEMORIES — PREMIUM MOBILE REFINEMENT
+   ========================================================= */
+
+@media (max-width: 767px) {
+  body[data-page="memories"] .memory-card.layout-feature:first-child
+  .memory-card-body,
+  body[data-page="memories"] .memory-card.layout-feature:last-child
+  .memory-card-body {
+    padding: 22px 19px 25px;
+  }
+
+  body[data-page="memories"] .memory-card.layout-feature:last-child
+  .memory-photo-wrap {
+    order: 0;
+  }
+
+  body[data-page="memories"] .memory-card.layout-feature:last-child
+  .memory-card-body {
+    order: 0;
+  }
+
+  body[data-page="memories"] .lightbox-dialog {
+    padding: 20px 16px;
+    border-radius: 17px;
+  }
+
+  body[data-page="memories"] .lightbox-description {
+    font-size: 0.94rem;
+    line-height: 1.85;
+  }
+
+  body[data-page="memories"] .lightbox-note {
+    padding: 13px 14px;
+    font-size: 1rem;
+  }
+
+  body[data-page="memories"] .lightbox-caption {
+    font-size: 1.1rem;
+  }
+}
+
+
+/* REASONS — compact premium layout refinements */
+@media (max-width: 767px) {
+  body[data-page="reasons"] .reasons-workspace {
+    gap: 20px;
+  }
+
+  body[data-page="reasons"] .reason-topic-card {
+    min-height: 76px;
+    border-radius: 14px;
+  }
+
+  body[data-page="reasons"] .reason-detail-panel {
+    min-height: 0;
+    border-radius: 18px;
+  }
+
+  body[data-page="reasons"] .reason-detail-title {
+    font-size: 1.55rem;
+  }
+
+  body[data-page="reasons"] .reason-detail-text {
+    font-size: 0.98rem;
+    line-height: 1.85;
+  }
+}
+
+
+/* Wishes page — compact stationery layout on narrow screens */
+@media (max-width: 767px) {
+  body[data-page="wishes"] .letter-sheet {
+    padding: 34px 20px 30px;
+    border-radius: 18px;
+  }
+
+  body[data-page="wishes"] .letter-meta-group {
+    gap: 12px;
+  }
+
+  body[data-page="wishes"] .letter-keepsake-thumb {
+    width: 56px;
+    height: 56px;
+  }
+
+  body[data-page="wishes"] .letter-controls {
+    gap: 8px;
+  }
+
+  body[data-page="wishes"] .letter-controls .btn {
+    min-height: 40px;
+    padding-inline: 12px;
+  }
+
+  body[data-page="wishes"] .letter-opening {
+    font-size: clamp(1.8rem, 8vw, 2.25rem);
+  }
+
+  body[data-page="wishes"] .letter-sheet.is-handwritten .letter-body {
+    font-size: clamp(1.18rem, 5vw, 1.32rem);
+    line-height: 1.72;
+  }
+}
